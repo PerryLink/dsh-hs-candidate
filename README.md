@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hs-candidate-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-hs-candidate-hero-zh-light.webp" width="100%" alt="dsh-hs-candidate 配图：左列是插件名与两行价值句；右侧是一条归类记录——示例描述 plastic housing for electric motor 的 Top-3 候选 3926.90 / 8501.10 / 7326.90，置信度 0.9 / 0.75 / 0.6 与 GIR 依据；12 项归类要素全缺（missing 12）；classification_id hs_f926f0d8616f 写入 $DSH_HOME/storages/hs/，全程本地">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-hero-zh-light.webp" width="100%" alt="dsh-hs-candidate 配图：左列是插件名与两行价值句；右侧是一条归类记录——示例描述 plastic housing for electric motor 的 Top-3 候选 3926.90 / 8501.10 / 7326.90，置信度 0.9 / 0.75 / 0.6 与 GIR 依据；12 项归类要素全缺（missing 12）；classification_id hs_f926f0d8616f 写入 $DSH_HOME/storages/hs/，全程本地">
 </picture>
 
 # dsh-hs-candidate
@@ -43,8 +43,8 @@ HS 归类的第一公里：把一句产品描述（材质、用途、功能）�
 - **不适合**：只有品名、没有材质和用途的记录；替代海关做归类裁定；直接生成报关单（本包只给候选和结构检查）。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hs-candidate-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-hs-candidate-flow-v5-light.svg" width="100%" alt="dsh-hs-candidate 结构图：描述与要素值进入公开关键词表的五条分支，塑料与电机两条命中，第三位按表序补齐为 7326.90；Top-3 短名单带 GIR 依据；归类记录含 12 项缺失与税则 2026.1，写入本地存储域；R0 校验台为只读旁路">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-flow-v5-light.svg" width="100%" alt="dsh-hs-candidate 结构图：描述与要素值进入公开关键词表的五条分支，塑料与电机两条命中，第三位按表序补齐为 7326.90；Top-3 短名单带 GIR 依据；归类记录含 12 项缺失与税则 2026.1，写入本地存储域；R0 校验台为只读旁路">
 </picture>
 
 ## 三步上手
@@ -144,11 +144,11 @@ HS 归类的第一公里：把一句产品描述（材质、用途、功能）�
 node samples/quickstart/run.mjs --check
 ```
 
-![dsh-hs-candidate quickstart 真实运行输出](docs/assets/quickstart.png)
+![dsh-hs-candidate quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/quickstart.png)
 
 *20 条合成描述 → 每条 Top-3 候选 → 12 要素检查 → 税则版本 2026.1 → 5 条编码检查 → 3 口径 RVC；金标为 `samples/quickstart/expected/result.json`，命令与哈希见 `screenshots.json`。*
 
-![dsh-hs-candidate quickstart 真实运行输出](docs/assets/dsh-hs-candidate-demo.gif)
+![dsh-hs-candidate quickstart 真实运行输出](https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-demo.gif)
 
 *同一段真实运行的动图版本。*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hs-candidate-hero-en-dark.webp">
-  <img src="docs/assets/dsh-hs-candidate-hero-en-light.webp" width="100%" alt="dsh-hs-candidate hero: left, the plugin name and two value lines; right, one classification record — the sample description 'plastic housing for electric motor' with its Top-3 candidates 3926.90 / 8501.10 / 7326.90, confidence 0.9 / 0.75 / 0.6 and their GIR basis; all 12 classification elements are missing (missing 12); classification_id hs_f926f0d8616f is written under $DSH_HOME/storages/hs/, all local">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-hero-en-light.webp" width="100%" alt="dsh-hs-candidate hero: left, the plugin name and two value lines; right, one classification record — the sample description 'plastic housing for electric motor' with its Top-3 candidates 3926.90 / 8501.10 / 7326.90, confidence 0.9 / 0.75 / 0.6 and their GIR basis; all 12 classification elements are missing (missing 12); classification_id hs_f926f0d8616f is written under $DSH_HOME/storages/hs/, all local">
 </picture>
 
 # dsh-hs-candidate
@@ -43,8 +43,8 @@ The first mile of HS classification: turn a one-line product description (materi
 - **Not a fit**: rows with only a product name and no material or use; replacing a customs ruling; generating a customs declaration (this package only gives candidates and structural checks).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hs-candidate-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-hs-candidate-flow-v5-light.svg" width="100%" alt="dsh-hs-candidate structure: the description and element values enter five public keyword branches; the plastic and motor branches hit, and the third slot is filled in table order as 7326.90; the Top-3 shortlist carries the GIR basis; the classification record holds 12 missing elements and tariff 2026.1 and is written to the local store; the R0 bench is a read-only side path">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-flow-v5-light.svg" width="100%" alt="dsh-hs-candidate structure: the description and element values enter five public keyword branches; the plastic and motor branches hit, and the third slot is filled in table order as 7326.90; the Top-3 shortlist carries the GIR basis; the classification record holds 12 missing elements and tariff 2026.1 and is written to the local store; the R0 bench is a read-only side path">
 </picture>
 
 ## Three-step setup
@@ -144,11 +144,11 @@ Or run it yourself (a real run; the screenshot comes from this command):
 node samples/quickstart/run.mjs --check
 ```
 
-![Real dsh-hs-candidate quickstart output](docs/assets/quickstart.png)
+![Real dsh-hs-candidate quickstart output](https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/quickstart.png)
 
 *20 synthetic descriptions → Top-3 candidates each → 12-element check → tariff version 2026.1 → 5 code checks → 3 RVC formulas; the golden file is `samples/quickstart/expected/result.json`, command and hashes in `screenshots.json`.*
 
-![Real dsh-hs-candidate quickstart output](docs/assets/dsh-hs-candidate-demo.gif)
+![Real dsh-hs-candidate quickstart output](https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-demo.gif)
 
 *The animated version of the same run.*
 

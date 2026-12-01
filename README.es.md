@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hs-candidate-hero-en-dark.webp">
-  <img src="docs/assets/dsh-hs-candidate-hero-en-light.webp" width="100%" alt="Imagen de dsh-hs-candidate: a la izquierda, el nombre del plugin y dos frases de valor; a la derecha, un registro de clasificación — la descripción de ejemplo 'plastic housing for electric motor' con sus candidatos Top-3 3926.90 / 8501.10 / 7326.90, confianza 0.9 / 0.75 / 0.6 y su base GIR; faltan los 12 elementos de clasificación (missing 12); classification_id hs_f926f0d8616f se escribe en $DSH_HOME/storages/hs/, todo local">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-hero-en-light.webp" width="100%" alt="Imagen de dsh-hs-candidate: a la izquierda, el nombre del plugin y dos frases de valor; a la derecha, un registro de clasificación — la descripción de ejemplo 'plastic housing for electric motor' con sus candidatos Top-3 3926.90 / 8501.10 / 7326.90, confianza 0.9 / 0.75 / 0.6 y su base GIR; faltan los 12 elementos de clasificación (missing 12); classification_id hs_f926f0d8616f se escribe en $DSH_HOME/storages/hs/, todo local">
 </picture>
 
 # dsh-hs-candidate
@@ -43,8 +43,8 @@ El primer tramo de la clasificación HS: convierte una descripción de producto 
 - **No encaja**: filas con solo el nombre y sin material ni uso; sustituir una resolución aduanera; generar una declaración de aduanas (este paquete solo da candidatos y comprobaciones estructurales).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hs-candidate-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-hs-candidate-flow-v5-light.svg" width="100%" alt="Estructura de dsh-hs-candidate: la descripción y los valores de los elementos entran en cinco ramas de palabras clave públicas; las ramas de plástico y motor coinciden, y el tercer puesto se completa por orden de tabla como 7326.90; la lista Top-3 lleva la base GIR; el registro de clasificación guarda 12 elementos faltantes y el arancel 2026.1 y se escribe en el almacén local; el banco R0 es una vía lateral de solo lectura">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-flow-v5-light.svg" width="100%" alt="Estructura de dsh-hs-candidate: la descripción y los valores de los elementos entran en cinco ramas de palabras clave públicas; las ramas de plástico y motor coinciden, y el tercer puesto se completa por orden de tabla como 7326.90; la lista Top-3 lleva la base GIR; el registro de clasificación guarda 12 elementos faltantes y el arancel 2026.1 y se escribe en el almacén local; el banco R0 es una vía lateral de solo lectura">
 </picture>
 
 ## Instalación en tres pasos
@@ -144,11 +144,11 @@ O ejecútalo tú mismo (ejecución real; la captura viene de este comando):
 node samples/quickstart/run.mjs --check
 ```
 
-![Salida real del quickstart de dsh-hs-candidate](docs/assets/quickstart.png)
+![Salida real del quickstart de dsh-hs-candidate](https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/quickstart.png)
 
 *20 descripciones sintéticas → Top-3 por descripción → comprobación de 12 elementos → versión arancelaria 2026.1 → 5 comprobaciones de código → RVC con 3 fórmulas; el archivo dorado es `samples/quickstart/expected/result.json`, comando y hashes en `screenshots.json`.*
 
-![Salida real del quickstart de dsh-hs-candidate](docs/assets/dsh-hs-candidate-demo.gif)
+![Salida real del quickstart de dsh-hs-candidate](https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-demo.gif)
 
 *La versión animada de la misma ejecución.*
 

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hs-candidate-hero-en-dark.webp">
-  <img src="docs/assets/dsh-hs-candidate-hero-en-light.webp" width="100%" alt="Imagem do dsh-hs-candidate: à esquerda, o nome do plugin e duas frases de valor; à direita, um registro de classificação — a descrição de exemplo 'plastic housing for electric motor' com seus candidatos Top-3 3926.90 / 8501.10 / 7326.90, confiança 0.9 / 0.75 / 0.6 e sua base GIR; faltam os 12 elementos de classificação (missing 12); classification_id hs_f926f0d8616f é gravado em $DSH_HOME/storages/hs/, tudo local">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-hero-en-light.webp" width="100%" alt="Imagem do dsh-hs-candidate: à esquerda, o nome do plugin e duas frases de valor; à direita, um registro de classificação — a descrição de exemplo 'plastic housing for electric motor' com seus candidatos Top-3 3926.90 / 8501.10 / 7326.90, confiança 0.9 / 0.75 / 0.6 e sua base GIR; faltam os 12 elementos de classificação (missing 12); classification_id hs_f926f0d8616f é gravado em $DSH_HOME/storages/hs/, tudo local">
 </picture>
 
 # dsh-hs-candidate
@@ -43,8 +43,8 @@ O primeiro trecho da classificação HS: transforma uma descrição de produto (
 - **Não serve para**: linhas só com o nome, sem material nem uso; substituir uma decisão aduaneira; gerar uma declaração de importação (este pacote só dá candidatos e checagens estruturais).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hs-candidate-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-hs-candidate-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-hs-candidate: a descrição e os valores dos elementos entram em cinco ramos de palavras-chave públicas; os ramos de plástico e motor acertam, e a terceira posição é completada por ordem de tabela como 7326.90; a lista Top-3 leva a base GIR; o registro de classificação guarda 12 elementos faltantes e a tarifa 2026.1 e é gravado no armazenamento local; o banco R0 é uma via lateral somente leitura">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-hs-candidate: a descrição e os valores dos elementos entram em cinco ramos de palavras-chave públicas; os ramos de plástico e motor acertam, e a terceira posição é completada por ordem de tabela como 7326.90; a lista Top-3 leva a base GIR; o registro de classificação guarda 12 elementos faltantes e a tarifa 2026.1 e é gravado no armazenamento local; o banco R0 é uma via lateral somente leitura">
 </picture>
 
 ## Instalação em três passos
@@ -144,11 +144,11 @@ Ou rode você mesmo (execução real; a captura vem deste comando):
 node samples/quickstart/run.mjs --check
 ```
 
-![Saída real do quickstart do dsh-hs-candidate](docs/assets/quickstart.png)
+![Saída real do quickstart do dsh-hs-candidate](https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/quickstart.png)
 
 *20 descrições sintéticas → Top-3 por descrição → checagem dos 12 elementos → versão tarifária 2026.1 → 5 checagens de código → RVC com 3 fórmulas; o arquivo dourado é `samples/quickstart/expected/result.json`, comando e hashes em `screenshots.json`.*
 
-![Saída real do quickstart do dsh-hs-candidate](docs/assets/dsh-hs-candidate-demo.gif)
+![Saída real do quickstart do dsh-hs-candidate](https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-demo.gif)
 
 *A versão animada da mesma execução.*
 
