@@ -11,7 +11,7 @@
 
 Un asistente de clasificación HS puramente local para DeepSeek Harness: candidatos de tabla pública con base GIR, validación de la estructura de códigos y RVC con tres fórmulas; sin red, sin llamada a modelo y sin arrogarse una resolución aduanera.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Instalación](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
