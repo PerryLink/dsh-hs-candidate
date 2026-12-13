@@ -150,7 +150,7 @@ node samples/quickstart/run.mjs --check
 
 ![dsh-hs-candidate quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-demo.gif)
 
-*उसी असली रन का एनिमेटेड संस्करण।*
+*उसी इलस्ट्रेटिव मॉकअप का एनिमेटेड संस्करण।*
 
 सार्वजनिक fixture स्वीकृति: इनपुट [`fixtures/public/mit/hs-sample.json`](https://github.com/PerryLink/dsh-hs-candidate/blob/main/fixtures/public/mit/hs-sample.json) (सार्वजनिक MIT नमूना, 6 पंक्तियाँ); `node scripts/acceptance.mjs` फिर चलाएँ, विवरण `ACCEPTANCE.csv` में:
 

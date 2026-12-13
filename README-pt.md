@@ -128,7 +128,7 @@ Saída:
 
 - Resumo no terminal: número de linhas, Top-3 por linha, elementos faltantes, versão tarifária, resultados dos códigos e as três fórmulas de RVC.
 - Registros de classificação: `$DSH_HOME/storages/hs/` (tabela `classifications`); os arquivos originais não são modificados.
-- Arquivo dourado: `samples/quickstart/expected/result.json`, produzido por uma execução real.
+- Arquivo dourado: `samples/quickstart/expected/result.json`, produzido por uma mockup ilustrativo (saída real renderizada).
 
 ### Exemplos
 
@@ -138,7 +138,7 @@ Copie este prompt tal e qual (o prompt de demonstração do `package.json`):
 我有 20 条产品描述，帮我给出每条的前 3 个 HS 候选编码，再检查 12 项归类要素齐不齐。
 ```
 
-Ou rode você mesmo (execução real; a captura vem deste comando):
+Ou rode você mesmo (mockup ilustrativo (saída real renderizada); a captura vem deste comando):
 
 ```sh
 node samples/quickstart/run.mjs --check
