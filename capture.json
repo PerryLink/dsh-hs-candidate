@@ -1,0 +1,59 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-hs-candidate",
+  "storyboard": [
+    "$ node samples/quickstart/run.mjs --check"
+  ],
+  "commands": [
+    "node samples/quickstart/run.mjs --check"
+  ],
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tools' real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-hs-candidate-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T12:26:36.190Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-hs-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-i/toolview-hs-20261213/session.v4.jsonl",
+      "tool": "hs_classify",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-i/spec-toolview-hs-20261213.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-i/scripts/capture-real-i.mjs <token-url-file> fixtures-i/plan-hs.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"hs_classify\"]",
+        "card_state_ok": "[data-tool=\"hs_classify\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"hs_classify\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares 29 tool calls in one completed turn, run as the repo's real quickstart workflow (20 hs_classify + 2 hs_elements + 1 hs_tariff_version + 5 hs_code_check + 1 hs_rvc_report); the capture targets the first [data-tool=\"hs_classify\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"hs_classify\", the real argument \"plastic housing for electric motor\" and the real output line \"HS top3 3926.90,8501.10,7326.90\"",
+        "the same page shows the other real tool calls (hs_elements, hs_tariff_version, hs_code_check, hs_rvc_report) and the 20 classification rows",
+        "page contains the real final assistant summary \"归类完成：20 条描述各取 Top-3 HS 候选\" with the 12-element check, tariff 2026.1, 3 invalid codes and the RVC three-formula result",
+        "zero page errors; viewport 1440x900; PNG 136,150 B <= 400 KB",
+        "PNG sha256 equals the committed docs/assets copy (5e6a2a67c605aab0c6b8bd0e20755a4ef0ef10b3dd9ba19b5c92a7f43749ce6f)"
+      ],
+      "image_sha256": "5e6a2a67c605aab0c6b8bd0e20755a4ef0ef10b3dd9ba19b5c92a7f43749ce6f",
+      "image_bytes": 136150,
+      "alt": "dsh-hs-candidate real tool-result card: the hs_classify call expanded in the DeepSeek Harness Web UI, showing its input arguments and Top-3 output",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the hs_classify tool result from a fixture session built with the plugin's real quickstart output (Top-3 for the sample description; 29 real calls including the 12-element check, tariff 2026.1, code checks and the three RVC formulas). Not a mockup.",
+      "tools_in_session": [
+        "hs_classify",
+        "hs_elements",
+        "hs_tariff_version",
+        "hs_code_check",
+        "hs_rvc_report"
+      ]
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-hs-candidate-tool-card-2026-12-13.png"
+}

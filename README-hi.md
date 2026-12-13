@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-hero-en-light.webp" width="100%" alt="dsh-hs-candidate हीरो: बाएँ, प्लगइन का नाम और मूल्य की दो पंक्तियाँ; दाएँ, एक वर्गीकरण रिकॉर्ड — नमूना विवरण 'plastic housing for electric motor' के साथ Top-3 उम्मीदवार 3926.90 / 8501.10 / 7326.90, विश्वास 0.9 / 0.75 / 0.6 और उनका GIR आधार; 12 वर्गीकरण तत्व सभी अनुपस्थित (missing 12); classification_id hs_f926f0d8616f $DSH_HOME/storages/hs/ में लिखा जाता है, सब कुछ स्थानीय">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-tool-card-2026-12-13.png" width="100%" alt="dsh-hs-candidate का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में hs_classify कॉल खुला हुआ, उसका इनपुट विवरण और Top-3 आउटपुट के साथ">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>hs_classify</code> टूल-परिणाम का Web UI रेंडर — इनपुट में उत्पाद विवरण और आउटपुट में टूल का वास्तविक Top-3 उम्मीदवार सारांश; उसी सत्र की अन्य 28 वास्तविक कॉलें (तत्व जाँच, टैरिफ संस्करण, कोड संरचना, तीन सूत्रों में RVC) उसी पृष्ठ में मोड़ी गई हैं। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-hs-candidate
 
@@ -283,7 +282,7 @@ node samples/quickstart/run.mjs --check                     # नमूना �
 pnpm run pack:check                                         # प्रकाशित सामग्री का dry-run (pack.json लिखता है)
 ```
 
-वर्तमान संस्करण `0.2.1` (`package.json` से मेल)। परीक्षण: `node --test test/*.test.mjs` हरा है (8 टेस्ट फ़ाइलें, 14 केस; `pnpm test` में बिल्ड पहले से शामिल है)। TypeScript स्रोत `src/` में (`src/core/` में वर्गीकरण, कोड और RVC तर्क; `src/plugin/` में होस्ट फ़ेस और स्टोरेज डोमेन), बिल्ड आउटपुट `lib/` में; fixture `fixtures/public/mit/` में, साथ दिया नमूना `samples/quickstart/` में और स्वीकृति रिकॉर्ड `evidence/` में। शुरुआती हीरो और संरचना आरेख [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (Pillow से zh/en × हल्का/गहरा चार हीरो; हाथ से लिखा SVG हल्का/गहरा संरचना जोड़ा) और `python scripts/gen-readme-assets.py` से दोबारा बनाए जा सकते हैं।
+वर्तमान संस्करण `0.2.9` (`package.json` से मेल)। परीक्षण: `node --test test/*.test.mjs` हरा है (8 टेस्ट फ़ाइलें, 14 केस; `pnpm test` में बिल्ड पहले से शामिल है)। TypeScript स्रोत `src/` में (`src/core/` में वर्गीकरण, कोड और RVC तर्क; `src/plugin/` में होस्ट फ़ेस और स्टोरेज डोमेन), बिल्ड आउटपुट `lib/` में; fixture `fixtures/public/mit/` में, साथ दिया नमूना `samples/quickstart/` में और स्वीकृति रिकॉर्ड `evidence/` में। संरचना आरेख और प्रोग्रामेटिक hero बैनर अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (Pillow से zh/en × हल्का/गहरा चार हीरो; हाथ से लिखा SVG हल्का/गहरा संरचना जोड़ा; `python scripts/gen-readme-assets.py` से दोबारा चलाना सुरक्षित); **README का hero अब वास्तविक स्क्रीनशॉट है** — `docs/assets/dsh-hs-candidate-tool-card-2026-12-13.png`, जिसे DSH v0.3.0-rc.1 Web UI द्वारा टूल के वास्तविक आउटपुट वाले सत्र को रेंडर करने के बाद Playwright से लिया गया; सत्र `00-live/fleet-2026-12-13/assets/toolview-capture/` की पाइपलाइन ने अलग `DSH_HOME` में बनाया (2026-12-13)।
 
 विषय: `deepseek-harness`, `dsh`, `dsh-plugin`, `hs`, `customs`, `tariff`, `perrylink`, `trade`
 

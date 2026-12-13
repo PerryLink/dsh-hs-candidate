@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-hero-en-light.webp" width="100%" alt="Imagen de dsh-hs-candidate: a la izquierda, el nombre del plugin y dos frases de valor; a la derecha, un registro de clasificación — la descripción de ejemplo 'plastic housing for electric motor' con sus candidatos Top-3 3926.90 / 8501.10 / 7326.90, confianza 0.9 / 0.75 / 0.6 y su base GIR; faltan los 12 elementos de clasificación (missing 12); classification_id hs_f926f0d8616f se escribe en $DSH_HOME/storages/hs/, todo local">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de la herramienta dsh-hs-candidate: la llamada hs_classify expandida en la interfaz web de DeepSeek Harness, con su descripción de entrada y la salida Top-3">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>hs_classify</code> — la descripción del producto como entrada y el resumen real de candidatos Top-3 de la herramienta como salida; las otras 28 llamadas reales de la misma sesión (elementos, versión arancelaria, estructura de códigos, RVC con tres fórmulas) se pliegan en la misma página. La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-hs-candidate
 
@@ -283,7 +282,7 @@ node samples/quickstart/run.mjs --check                     # muestra contra el 
 pnpm run pack:check                                         # dry-run del contenido publicado (escribe pack.json)
 ```
 
-Versión actual `0.2.1` (coincide con `package.json`). Pruebas: `node --test test/*.test.mjs` en verde (8 archivos de test, 14 casos; `pnpm test` ya incluye el build). El código TypeScript está en `src/` (`src/core/` contiene la lógica de clasificación, códigos y RVC; `src/plugin/` la cara host y el dominio de almacenamiento), la salida de compilación en `lib/`; los fixtures en `fixtures/public/mit/`, la muestra incluida en `samples/quickstart/` y los registros de aceptación en `evidence/`. El hero de apertura y el diagrama de estructura los genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para los cuatro heroes zh/en × claro/oscuro; SVG escrito a mano para el par de estructura claro/oscuro) y se pueden repetir con `python scripts/gen-readme-assets.py`.
+Versión actual `0.2.9` (coincide con `package.json`). Pruebas: `node --test test/*.test.mjs` en verde (8 archivos de test, 14 casos; `pnpm test` ya incluye el build). El código TypeScript está en `src/` (`src/core/` contiene la lógica de clasificación, códigos y RVC; `src/plugin/` la cara host y el dominio de almacenamiento), la salida de compilación en `lib/`; los fixtures en `fixtures/public/mit/`, la muestra incluida en `samples/quickstart/` y los registros de aceptación en `evidence/`. El diagrama de estructura y los banners hero programáticos se siguen generando con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para los cuatro heroes zh/en × claro/oscuro; SVG escrito a mano para el par de estructura claro/oscuro; se pueden repetir con `python scripts/gen-readme-assets.py`); el **hero del README es ahora una captura real**, `docs/assets/dsh-hs-candidate-tool-card-2026-12-13.png`, tomada con Playwright después de que la interfaz web de DSH v0.3.0-rc.1 renderizara una sesión fixture con la salida real de las herramientas creada por la tubería de `00-live/fleet-2026-12-13/assets/toolview-capture/` en un `DSH_HOME` aislado (2026-12-13).
 
 Temas: `deepseek-harness`, `dsh`, `dsh-plugin`, `hs`, `customs`, `tariff`, `perrylink`, `trade`
 

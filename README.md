@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-hero-zh-light.webp" width="100%" alt="dsh-hs-candidate 配图：左列是插件名与两行价值句；右侧是一条归类记录——示例描述 plastic housing for electric motor 的 Top-3 候选 3926.90 / 8501.10 / 7326.90，置信度 0.9 / 0.75 / 0.6 与 GIR 依据；12 项归类要素全缺（missing 12）；classification_id hs_f926f0d8616f 写入 $DSH_HOME/storages/hs/，全程本地">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-hs-candidate/main/docs/assets/dsh-hs-candidate-tool-card-2026-12-13.png" width="100%" alt="dsh-hs-candidate 真实工具结果卡片：DeepSeek Harness Web UI 中 hs_classify 工具调用展开后的输入描述与 Top-3 候选输出">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>hs_classify</code> 工具结果的真实渲染——输入为产品描述，输出为该工具真实返回的 Top-3 HS 候选摘要；同一会话里另外 28 次真实调用（要素核对、税则版本、编码结构、RVC 三口径）折叠在同一页。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-hs-candidate
 
@@ -283,7 +282,7 @@ node samples/quickstart/run.mjs --check                     # 合成样例对照
 pnpm run pack:check                                         # 发布内容 dry-run 校验（生成 pack.json）
 ```
 
-当前版本 `0.2.7`（与 `package.json` 一致）。测试：`node --test test/*.test.mjs` 全绿（8 个测试文件、14 个用例；`pnpm test` 已内置构建步骤）。TypeScript 源码在 `src/`（`src/core/` 归类、编码与 RVC 逻辑，`src/plugin/` 宿主面与存储域），构建产物在 `lib/`；fixture 在 `fixtures/public/mit/`，随包样例在 `samples/quickstart/`，验收记录在 `evidence/`。开头 hero 与结构图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 出 zh/en × 深浅四版 hero，手写 SVG 出深浅双版结构图），可重复执行：`python scripts/gen-readme-assets.py`。
+当前版本 `0.2.9`（与 `package.json` 一致）。测试：`node --test test/*.test.mjs` 全绿（8 个测试文件、14 个用例；`pnpm test` 已内置构建步骤）。TypeScript 源码在 `src/`（`src/core/` 归类、编码与 RVC 逻辑，`src/plugin/` 宿主面与存储域），构建产物在 `lib/`；fixture 在 `fixtures/public/mit/`，随包样例在 `samples/quickstart/`，验收记录在 `evidence/`。结构图与程序化 hero 横幅仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 生成（Pillow 出 zh/en × 深浅四版 hero，手写 SVG 出深浅双版结构图；可重复执行：`python scripts/gen-readme-assets.py`）；**README 的 hero 已换成真实截图** `docs/assets/dsh-hs-candidate-tool-card-2026-12-13.png`——由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH v0.3.0-rc.1 Web UI 渲染并 Playwright 截图（2026-12-13）。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `hs`, `customs`, `tariff`, `perrylink`, `trade`
 
