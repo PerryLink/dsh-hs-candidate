@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.2.10] - 2026-12-15
+
+### Fixed
+
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies and docs aligned to the 0.3 line.
+
 ## [0.2.0] — 2026-11-13
 
 ### Breaking
@@ -35,8 +43,6 @@
 ### Added
 
 - `hs_rvc_report`: regional value content under the three rules-of-origin formulas (simple ratio, build-down, build-up) with a threshold verdict. Verified by `node --test test/*.test.mjs` (11/11).
-
-## [Unreleased]
 
 ## [0.2.9] - 2026-12-13
 
