@@ -15,10 +15,10 @@ DeepSeek Harness के लिए शुद्ध स्थानीय HS व�
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-hs-candidate?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-hs-candidate)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-hs-candidate/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-hs-candidate/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-hs-candidate?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-hs-candidate/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-hs-candidate?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-hs-candidate)
@@ -91,13 +91,13 @@ HS वर्गीकरण की पहली कड़ी: एक पंक�
 
 ## मुख्य क्षमताएँ
 
-- **GIR आधार सहित टॉप-3 उम्मीदवार** — `hs_classify` विवरण को उपलब्ध तत्वों के साथ जोड़कर सार्वजनिक कीवर्ड तालिका खोजता है और 3 उम्मीदवार देता है, हर एक में कोड, विवरण, विश्वास और `gir_basis`; पहला GIR 1 और शीर्षक पाठ से, बाकी GIR 1 पर आधारित और GIR 3/6 से सत्यापन का संकेत।
+- **GIR आधार सहित टॉप-3 उम्मीदवार** — `hs_classify` विवरण को उपलब्ध तत्वों के साथ जोड़कर सार्वजनिक कीवर्ड तालिका खोजता है और 3 उम्मीदवार देता है, हर एक में कोड, विवरण, विश्वास और `gir_basis`; कीवर्ड मेल GIR 1 से (पहला शीर्षक पाठ के साथ); भरे गए फ़ॉलबैक उम्मीदवार fallback चिह्नित और कम विश्वास वाले होते हैं, और GIR 3/6 से सत्यापन का संकेत देते हैं।
 - **12 तत्वों की पूर्णता** — `hs_elements` `product_name`, `material`, `function`, `use`, `composition`, `processing`, `packaging`, `brand`, `model`, `spec`, `origin` और `unit` जाँचता है और छूटी सूची तथा `complete` लौटाता है।
 - **टैरिफ़ संस्करण टैग** — हर वर्गीकरण रिकॉर्ड में `TARIFF_VERSION=2026.1` रहता है; `hs_tariff_version` सक्रिय संस्करण और 12 तत्वों की सूची देता है ताकि परिणाम संस्करण के साथ संग्रहित हो सके।
 - **कोड संरचना जाँच** — `hs_code_check` 2/4/6/8/10 अंक और अध्याय 01–97 जाँचता है; आरक्षित अध्याय 00/98/99 कारण बताकर अस्वीकार होते हैं। यह केवल संरचना देखता है, वर्गीकरण सही है या नहीं यह नहीं।
 - **तीन RVC सूत्र** — `hs_rvc_report` सरल अनुपात, build-down और build-up से क्षेत्रीय मूल्य सामग्री निकालता है; `hs_rvc_check` एकल अनुपात का त्वरित मान और सीमा निर्णय देता है।
 - **सार्वजनिक तालिका खोज** — `hs_lookup` आपकी दी सार्वजनिक HS तालिका में कोड या विवरण से खोजता है, अधिकतम 5 पंक्तियाँ; केवल पढ़ता है, वर्गीकरण रिकॉर्ड नहीं लिखता।
-- **स्थानीय स्टोरेज** — `hs_classify` विवरण के sha256 से `classification_id` बनाकर हर रिकॉर्ड `$DSH_HOME/storages/hs/` की `classifications` तालिका में लिखता है; मूल CSV नहीं बदलती।
+- **स्थानीय स्टोरेज** — `hs_classify` विवरण और elements के sha256 से `classification_id` बनाकर हर रिकॉर्ड `$DSH_HOME/storages/hs/` की `classifications` तालिका में लिखता है; मूल CSV नहीं बदलती।
 
 ### टूल सरफ़ेस
 
@@ -174,7 +174,8 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 | पैरामीटर | डिफ़ॉल्ट | अर्थ |
 |---|---|---|
 | `threshold_pct` (`hs_rvc_check`) | `40` | RVC सीमा प्रतिशत में; `rvc_pct >= threshold_pct` होने पर `qualifies: true` |
-| `threshold_pct` (`hs_rvc_report`) | कोई नहीं | वैकल्पिक; न देने पर तीनों सूत्र बताए जाते हैं और `meets_threshold` सदा `true` रहता है |
+| `threshold_pct` (`hs_rvc_report`) | कोई नहीं | वैकल्पिक; न देने पर issues न हों तो `meets_threshold` `true`, नकारात्मक मान/FOB अमान्य पर `false` |
+| `domestic_origins` (`hs_rvc_check`) | `["CN", "CHN", "CHINA", "中国"]` | घरेलू/क्षेत्रीय मूल के origin; अन्य FTA के लिए स्पष्ट रूप से दें |
 | `labour_overhead_cents` (`hs_rvc_report`) | `0` | build-up सूत्र में गिनी जाने वाली मज़दूरी और ओवरहेड |
 | `elements` (`hs_elements` / `hs_classify`) | कोई नहीं | 12-तत्व ऑब्जेक्ट; अनुपस्थित या खाली कुंजियाँ छूटी मानी जाती हैं, इसलिए केवल विवरण देने पर सभी 12 छूटी हैं |
 | `hs_table` (`hs_lookup`) | कोई नहीं | आपकी दी सार्वजनिक तालिका की पंक्तियाँ; खोज केवल इसी तालिका में, अधिकतम 5 पंक्तियाँ |
@@ -184,7 +185,7 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 <details>
 <summary>इंस्टॉल नहीं हो रहा — अब क्या?</summary>
 
-जाँचें कि DSH `>=0.2.1-rc.3 <0.4.0` और Node `>=24.9 <25` है («संगतता» देखें), फिर `dsh plugin --profile <profile> add dsh-hs-candidate` दोबारा चलाएँ; फिर भी विफल हो तो पैकेज संस्करण, न्यूनतम सिंथेटिक इनपुट और पूरी त्रुटि के साथ issue खोलें।
+जाँचें कि DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` और Node `>=24.9.0 <25` है («संगतता» देखें), फिर `dsh plugin --profile <profile> add dsh-hs-candidate` दोबारा चलाएँ; फिर भी विफल हो तो पैकेज संस्करण, न्यूनतम सिंथेटिक इनपुट और पूरी त्रुटि के साथ issue खोलें।
 
 </details>
 
@@ -236,7 +237,7 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 
 - **केवल सार्वजनिक/सिंथेटिक सत्यापन।** सभी स्वीकृति पंक्तियाँ सार्वजनिक या सिंथेटिक fixture से हैं (SKU पंक्तियों में `counted=false`, PS1-QS01 नमूना पुनरावृत्ति में `counted=true`); ग्राहक डेटा या साक्ष्य नहीं।
 - **alpha / आंशिक / गिना नहीं गया / GA नहीं।** उत्पादन-तैयारी का दावा नहीं; वर्गीकरण या सीमा शुल्क निष्कर्ष नहीं।
-- **उम्मीदवार छोटी सार्वजनिक कीवर्ड तालिका से आते हैं।** इसमें केवल 5 असली प्रविष्टियाँ हैं (प्लास्टिक, लोहा/इस्पात, मोटर, सूती पतलून, पोर्टेबल कंप्यूटर) और 3 से कम मेल खाने पर सूची तय क्रम में पूरी की जाती है; विश्वास केवल क्रम-संकेत (0.9 / 0.75 / 0.6) है, संभाव्यता नहीं।
+- **उम्मीदवार छोटी सार्वजनिक कीवर्ड तालिका से आते हैं।** इसमें केवल 5 असली प्रविष्टियाँ हैं (प्लास्टिक, लोहा/इस्पात, मोटर, सूती पतलून, पोर्टेबल कंप्यूटर) और 3 से कम मेल खाने पर सूची तय क्रम में पूरी की जाती है; विश्वास केवल क्रम-संकेत है (कीवर्ड मेल पर 0.9 / 0.75 / 0.6; फ़ॉलबैक पर ≤0.25), संभाव्यता नहीं।
 - **टैरिफ़ संस्करण 2026.1 पर स्थिर है।** टूल टैरिफ़ तालिकाएँ न डाउनलोड करते हैं न हॉट-अपडेट; संस्करण बदलने पर प्लगइन अपग्रेड करें।
 - **संरचना सही होना वर्गीकरण सही होना नहीं है।** `hs_code_check` केवल 2/4/6/8/10 अंक और अध्याय 01–97 जाँचता है और आरक्षित 00/98/99 अस्वीकार करता है; यह बताता है कि कोड का रूप ठीक है या नहीं, यह नहीं कि वह यहीं आता है।
 - **इनपुट प्रारूप बाधाएँ।** CSV UTF-8 और हेडर बिल्कुल मेल खाता हो; बैच ≤ 1 MB रखें।
@@ -246,7 +247,7 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 
 | आयाम | स्थिति |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0` (`package.json` में `engines.dsh`) |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`package.json` में `engines.dsh`) |
 | Node | `>=24.9.0 <25` (`.nvmrc`: 24) |
 | प्लेटफ़ॉर्म | जहाँ DSH चले; केवल स्थानीय फ़ाइलें |
 | डेटा | कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, कोई अपलोड नहीं |
@@ -274,7 +275,7 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 ## डेवलपमेंट
 
 ```sh
-pnpm install --frozen-lockfile                              # node >=24.9 <25
+pnpm install --frozen-lockfile                              # node >=24.9.0 <25
 pnpm build && pnpm lint && pnpm typecheck && pnpm test      # tsc बिल्ड + lint + 14 node --test केस
 pnpm gate:sku13                                             # SKU-13 स्वीकृति गेट (ACCEPTANCE.csv)
 node scripts/acceptance.mjs                                 # सार्वजनिक/सिंथेटिक स्वीकृति दोबारा

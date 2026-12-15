@@ -15,10 +15,10 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-hs-candidate?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-hs-candidate)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-hs-candidate/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-hs-candidate/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-hs-candidate?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-hs-candidate/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-hs-candidate?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-hs-candidate)
@@ -91,13 +91,13 @@ HS 归类的第一公里：把一句产品描述（材质、用途、功能）�
 
 ## 核心能力
 
-- **Top-3 候选 + GIR 依据** —— `hs_classify` 把描述与已填要素拼起来查公开关键词表，返回 3 个候选，每个带编码、描述、置信度与 `gir_basis`；首位用 GIR 1 加品目条文，其余用 GIR 1 兜底并提示按 GIR 3/6 复核。
+- **Top-3 候选 + GIR 依据** —— `hs_classify` 把描述与已填要素拼起来查公开关键词表，返回 3 个候选，每个带编码、描述、置信度与 `gir_basis`；关键词命中用 GIR 1（首位加品目条文）；不足 3 个时补入的兜底候选会明确标为 fallback、置信度更低，并要求按 GIR 3/6 复核。
 - **12 要素完整性** —— `hs_elements` 逐项检查 `product_name`、`material`、`function`、`use`、`composition`、`processing`、`packaging`、`brand`、`model`、`spec`、`origin`、`unit`，返回缺失清单与 `complete`。
 - **税则版本标记** —— 每条归类记录固定带 `TARIFF_VERSION=2026.1`；`hs_tariff_version` 返回当前版本与 12 要素清单，便于把结果和税则版本一起归档。
 - **编码结构校验** —— `hs_code_check` 校验 2/4/6/8/10 位与章节 01–97，保留章 00/98/99 会拒绝并给出原因；它只验结构，不判断归类对错。
-- **三口径 RVC** —— `hs_rvc_report` 用简单比值、build-down、build-up 三个公式算区域价值成分；`hs_rvc_check` 给单一口径的快速比值与阈值判定。
+- **三口径 RVC** —— `hs_rvc_report` 用简单比值、build-down、build-up 三个公式算区域价值成分；`hs_rvc_check` 给单一口径的快速比值与阈值判定；`domestic_origins` 可配置哪些 origin 计为本国/区域原产（默认 `CN/CHN/CHINA/中国`）。
 - **公开表查询** —— `hs_lookup` 在你提供的公开 HS 表内按编码或描述匹配，最多返回 5 行；只读，不写归类记录。
-- **本地存储** —— `hs_classify` 把每条归类按描述 sha256 生成 `classification_id`，写入 `$DSH_HOME/storages/hs/` 的 `classifications` 表；原 CSV 不动。
+- **本地存储** —— `hs_classify` 把每条归类按「描述 + elements」JSON 的 sha256 生成 `classification_id`，写入 `$DSH_HOME/storages/hs/` 的 `classifications` 表；原 CSV 不动。
 
 ### 工具面
 
@@ -174,7 +174,8 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 | 参数 | 默认值 | 含义 |
 |---|---|---|
 | `threshold_pct`（`hs_rvc_check`） | `40` | RVC 阈值（百分比）；`rvc_pct >= threshold_pct` 即 `qualifies: true` |
-| `threshold_pct`（`hs_rvc_report`） | 无 | 可选；不传时只要算出三口径数值，`meets_threshold` 恒为 `true` |
+| `threshold_pct`（`hs_rvc_report`） | 无 | 可选；不传且无 issues 时 `meets_threshold` 为 `true`；存在负值/FOB 无效等 issues 时为 `false` |
+| `domestic_origins`（`hs_rvc_check`） | `["CN", "CHN", "CHINA", "中国"]` | 计入本国/区域原产的 origin 集合；做其他 FTA 的 RVC 时显式传入 |
 | `labour_overhead_cents`（`hs_rvc_report`） | `0` | 计入 build-up 口径的工费与制造费用 |
 | `elements`（`hs_elements` / `hs_classify`） | 无 | 12 要素对象；未提供或值为空的键都算缺失，因此只传描述时 12 项全缺 |
 | `hs_table`（`hs_lookup`） | 无 | 你传入的公开表行；查询只在这份表内匹配，最多返回 5 行 |
@@ -184,7 +185,7 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 <details>
 <summary>装不上怎么办？</summary>
 
-确认 DSH `>=0.2.1-rc.3 <0.4.0`、Node `>=24.9 <25`（见「兼容性」），再用 `dsh plugin --profile <profile> add dsh-hs-candidate` 重试；仍失败请附包版本、最小合成输入与完整报错提 issue。
+确认 DSH `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0`、Node `>=24.9.0 <25`（见「兼容性」），再用 `dsh plugin --profile <profile> add dsh-hs-candidate` 重试；仍失败请附包版本、最小合成输入与完整报错提 issue。
 
 </details>
 
@@ -236,7 +237,7 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 
 - **仅公开/合成数据验证。** 所有验收行都来自公开或合成 fixture（`ACCEPTANCE.csv` 中 SKU 行 `counted=false`，PS1-QS01 为样例本地复现 `counted=true`）；不含客户数据或客户证据。
 - **alpha / partial / not counted / 非 GA。** 不作生产可用声明，不构成归类或报关结论。
-- **候选来自小型公开关键词表。** 内置表只有 5 个真实条目（塑料、钢铁、电机、棉制裤、便携电脑），不足 3 个命中时按固定顺序补齐；置信度只是排序提示（0.9 / 0.75 / 0.6），不是概率。
+- **候选来自小型公开关键词表。** 内置表只有 5 个真实条目（塑料、钢铁、电机、棉制裤、便携电脑），不足 3 个命中时按固定顺序补齐；置信度只是排序提示（关键词命中 0.9 / 0.75 / 0.6；兜底补齐 ≤0.25），不是概率。
 - **税则版本固定 2026.1。** 工具不下载、不热更新税则；版本变化时需要升级插件。
 - **编码结构不等于归类正确。** `hs_code_check` 只验 2/4/6/8/10 位与章节 01–97，保留章 00/98/99 直接拒绝；它会告诉你编码长得对不对，不会告诉你该不该归这里。
 - **输入格式约束。** CSV 为 UTF-8、表头逐字匹配；建议单批 ≤ 1 MB。
@@ -246,7 +247,7 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 
 | 维度 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0`（`package.json` 的 `engines.dsh`） |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0`（`package.json` 的 `engines.dsh`） |
 | Node | `>=24.9.0 <25`（`.nvmrc`：24） |
 | 平台 | 任何 DSH 可运行处；仅本地文件 |
 | 数据 | 不联网、不调用模型、不上传 |
@@ -274,7 +275,7 @@ PS1-QS01,quickstart 样例与金标一致,1/1,1,true,synthetic/quickstart,true
 ## 开发
 
 ```sh
-pnpm install --frozen-lockfile                              # node >=24.9 <25
+pnpm install --frozen-lockfile                              # node >=24.9.0 <25
 pnpm build && pnpm lint && pnpm typecheck && pnpm test      # tsc 构建 + lint + 14 个 node --test 用例
 pnpm gate:sku13                                             # SKU-13 验收门禁（ACCEPTANCE.csv）
 node scripts/acceptance.mjs                                 # 重跑公开/合成验收

@@ -15,10 +15,10 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-hs-candidate?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-hs-candidate)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-hs-candidate/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-hs-candidate/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-hs-candidate?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-hs-candidate/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-hs-candidate?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-hs-candidate)
@@ -91,13 +91,13 @@ Every PerryLink plugin is listed in the built-in DSH Desktop market: **Market �
 
 ## Core capabilities
 
-- **Top-3 candidates with a GIR basis** — `hs_classify` joins the description with any supplied elements, queries the public keyword table, and returns 3 candidates, each with code, description, confidence, and `gir_basis`; the first uses GIR 1 plus heading text, the rest fall back to GIR 1 and ask you to verify with GIR 3/6.
+- **Top-3 candidates with a GIR basis** — `hs_classify` joins the description with any supplied elements, queries the public keyword table, and returns 3 candidates, each with code, description, confidence, and `gir_basis`; keyword hits use GIR 1 (the first adds heading text); padded fallback candidates are marked as fallback with lower confidence and still ask you to verify with GIR 3/6.
 - **12-element completeness** — `hs_elements` checks `product_name`, `material`, `function`, `use`, `composition`, `processing`, `packaging`, `brand`, `model`, `spec`, `origin`, and `unit`, returning the missing list plus `complete`.
 - **Tariff version stamp** — every classification record carries `TARIFF_VERSION=2026.1`; `hs_tariff_version` returns the active version and the 12-element list so results can be archived with the tariff version.
 - **Code-structure check** — `hs_code_check` validates 2/4/6/8/10 digits and chapters 01–97; reserved chapters 00/98/99 are rejected with a reason. It checks structure only, never whether the classification is right.
-- **Three RVC formulas** — `hs_rvc_report` computes regional value content under simple-ratio, build-down, and build-up; `hs_rvc_check` gives the quick single-ratio number with a threshold verdict.
+- **Three RVC formulas** — `hs_rvc_report` computes regional value content under simple-ratio, build-down, and build-up; `hs_rvc_check` gives the quick single-ratio number with a threshold verdict; `domestic_origins` configures which origins count as domestic/regional (default `CN/CHN/CHINA/中国`).
 - **Public-table lookup** — `hs_lookup` matches by code or description inside a public HS table you supply, returning at most 5 rows; read-only, no classification record.
-- **Local storage** — `hs_classify` derives a `classification_id` from the description's sha256 and writes each record to the `classifications` table under `$DSH_HOME/storages/hs/`; the original CSV is untouched.
+- **Local storage** — `hs_classify` derives a `classification_id` from the sha256 of description plus elements JSON and writes each record to the `classifications` table under `$DSH_HOME/storages/hs/`; the original CSV is untouched.
 
 ### Tool surface
 
@@ -174,7 +174,8 @@ This plugin has no Schemastery `Config` keys — `cordis.patch.yml` only `insert
 | Parameter | Default | Meaning |
 |---|---|---|
 | `threshold_pct` (`hs_rvc_check`) | `40` | RVC threshold in percent; `rvc_pct >= threshold_pct` yields `qualifies: true` |
-| `threshold_pct` (`hs_rvc_report`) | none | Optional; when omitted the three formulas are reported and `meets_threshold` is always `true` |
+| `threshold_pct` (`hs_rvc_report`) | none | Optional; when omitted, `meets_threshold` is `true` only when there are no issues (negative values/FOB invalid make it `false`) |
+| `domestic_origins` (`hs_rvc_check`) | `["CN", "CHN", "CHINA", "中国"]` | Origins counted as domestic/regional for this agreement; pass explicitly for a non-China FTA |
 | `labour_overhead_cents` (`hs_rvc_report`) | `0` | Labour and overhead counted in the build-up formula |
 | `elements` (`hs_elements` / `hs_classify`) | none | The 12-element object; missing or empty keys count as missing, so a description alone leaves all 12 missing |
 | `hs_table` (`hs_lookup`) | none | The public table rows you supply; lookup matches only inside this table, at most 5 rows |
@@ -184,7 +185,7 @@ This plugin has no Schemastery `Config` keys — `cordis.patch.yml` only `insert
 <details>
 <summary>Install fails — what now?</summary>
 
-Check that DSH is `>=0.2.1-rc.3 <0.4.0` and Node `>=24.9 <25` (see "Compatibility"), then retry `dsh plugin --profile <profile> add dsh-hs-candidate`; if it still fails, open an issue with the package version, a minimal synthetic input, and the full error.
+Check that DSH is `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` and Node `>=24.9.0 <25` (see "Compatibility"), then retry `dsh plugin --profile <profile> add dsh-hs-candidate`; if it still fails, open an issue with the package version, a minimal synthetic input, and the full error.
 
 </details>
 
@@ -236,7 +237,7 @@ No. Tools, samples, and acceptance all run locally; the source contains no HTTP 
 
 - **Public/synthetic validation only.** Every acceptance row comes from a public or synthetic fixture (`counted=false` for SKU rows, `counted=true` for the PS1-QS01 sample replay); no customer data or customer evidence.
 - **alpha / partial / not counted / not GA.** No production-readiness claim; not a classification or customs conclusion.
-- **Candidates come from a small public keyword table.** It has only 5 real entries (plastics, iron/steel, motors, cotton trousers, portable computers), and when fewer than 3 match the list is padded in fixed order; confidence is just a ranking hint (0.9 / 0.75 / 0.6), not a probability.
+- **Candidates come from a small public keyword table.** It has only 5 real entries (plastics, iron/steel, motors, cotton trousers, portable computers), and when fewer than 3 match the list is padded in fixed order; confidence is just a ranking hint (0.9 / 0.75 / 0.6 for keyword hits; ≤0.25 for padded fallback candidates), not a probability.
 - **Tariff version is fixed at 2026.1.** The tools neither download nor hot-update tariff tables; upgrade the plugin when the version changes.
 - **Structural validity is not correct classification.** `hs_code_check` only validates 2/4/6/8/10 digits and chapters 01–97, rejecting reserved chapters 00/98/99; it tells you whether the code looks well-formed, not whether it belongs here.
 - **Input format constraints.** CSV must be UTF-8 with an exact header; keep a batch ≤ 1 MB.
@@ -246,7 +247,7 @@ No. Tools, samples, and acceptance all run locally; the source contains no HTTP 
 
 | Dimension | Status |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0` (`engines.dsh` in `package.json`) |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`engines.dsh` in `package.json`) |
 | Node | `>=24.9.0 <25` (`.nvmrc`: 24) |
 | Platform | Anywhere DSH runs; local files only |
 | Data | No network, no model call, no upload |
@@ -274,7 +275,7 @@ Each checker is a separate package with its own rule pack and version; install o
 ## Development
 
 ```sh
-pnpm install --frozen-lockfile                              # node >=24.9 <25
+pnpm install --frozen-lockfile                              # node >=24.9.0 <25
 pnpm build && pnpm lint && pnpm typecheck && pnpm test      # tsc build + lint + 14 node --test cases
 pnpm gate:sku13                                             # SKU-13 acceptance gate (ACCEPTANCE.csv)
 node scripts/acceptance.mjs                                 # re-run public/synthetic acceptance

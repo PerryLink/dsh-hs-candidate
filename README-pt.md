@@ -15,10 +15,10 @@ Um assistente de classificação HS puramente local para o DeepSeek Harness: can
 [Instalação](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
 [![npm](https://img.shields.io/npm/v/dsh-hs-candidate?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-hs-candidate)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-hs-candidate/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-hs-candidate/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-hs-candidate?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-hs-candidate/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-hs-candidate?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-hs-candidate)
@@ -91,13 +91,13 @@ Todos os plugins PerryLink aparecem no mercado embutido do DSH Desktop: **Mercad
 
 ## Recursos principais
 
-- **Candidatos Top-3 com base GIR** — `hs_classify` junta a descrição aos elementos disponíveis, consulta a tabela pública de palavras-chave e devolve 3 candidatos, cada um com código, descrição, confiança e `gir_basis`; o primeiro usa GIR 1 mais o texto da posição, e os demais caem em GIR 1 e pedem verificação com GIR 3/6.
+- **Candidatos Top-3 com base GIR** — `hs_classify` junta a descrição aos elementos disponíveis, consulta a tabela pública de palavras-chave e devolve 3 candidatos, cada um com código, descrição, confiança e `gir_basis`; correspondências de palavras-chave usam GIR 1 (a primeira acrescenta o texto da posição); candidatos de preenchimento são marcados como fallback com confiança menor e também pedem verificação com GIR 3/6.
 - **Completude dos 12 elementos** — `hs_elements` verifica `product_name`, `material`, `function`, `use`, `composition`, `processing`, `packaging`, `brand`, `model`, `spec`, `origin` e `unit`, devolvendo a lista de faltantes mais `complete`.
 - **Selo de versão tarifária** — cada registro de classificação leva `TARIFF_VERSION=2026.1`; `hs_tariff_version` devolve a versão ativa e a lista de 12 elementos para arquivar o resultado junto da versão.
 - **Checagem da estrutura do código** — `hs_code_check` valida 2/4/6/8/10 dígitos e os capítulos 01–97; capítulos reservados 00/98/99 são rejeitados com motivo. Verifica só a estrutura, nunca se a classificação está certa.
 - **Três fórmulas de RVC** — `hs_rvc_report` calcula o conteúdo regional por razão simples, build-down e build-up; `hs_rvc_check` dá o número rápido de uma só razão com veredicto de limite.
 - **Consulta em tabela pública** — `hs_lookup` busca por código ou descrição dentro de uma tabela HS pública fornecida por você, devolvendo no máximo 5 linhas; é somente leitura e não grava registros.
-- **Armazenamento local** — `hs_classify` deriva um `classification_id` do sha256 da descrição e grava cada registro na tabela `classifications` em `$DSH_HOME/storages/hs/`; o CSV original não é tocado.
+- **Armazenamento local** — `hs_classify` deriva um `classification_id` do sha256 da descrição mais os elements e grava cada registro na tabela `classifications` em `$DSH_HOME/storages/hs/`; o CSV original não é tocado.
 
 ### Superfície de ferramentas
 
@@ -174,7 +174,8 @@ Este plugin não tem chaves `Config` do Schemastery: o `cordis.patch.yml` apenas
 | Parâmetro | Padrão | Significado |
 |---|---|---|
 | `threshold_pct` (`hs_rvc_check`) | `40` | Limite de RVC em porcentagem; `rvc_pct >= threshold_pct` resulta em `qualifies: true` |
-| `threshold_pct` (`hs_rvc_report`) | nenhum | Opcional; se omitido, as três fórmulas são informadas e `meets_threshold` é sempre `true` |
+| `threshold_pct` (`hs_rvc_report`) | nenhum | Opcional; se omitido, `meets_threshold` é `true` só sem issues (valores negativos/FOB inválido tornam `false`) |
+| `domestic_origins` (`hs_rvc_check`) | `["CN", "CHN", "CHINA", "中国"]` | Origens contadas como nacionais/regionais; passe explicitamente para outro acordo |
 | `labour_overhead_cents` (`hs_rvc_report`) | `0` | Mão de obra e custos indiretos contados na fórmula build-up |
 | `elements` (`hs_elements` / `hs_classify`) | nenhum | Objeto de 12 elementos; chaves ausentes ou vazias contam como faltantes, então só com a descrição faltam as 12 |
 | `hs_table` (`hs_lookup`) | nenhum | As linhas de tabela pública que você fornece; a consulta só busca nessa tabela, no máximo 5 linhas |
@@ -184,7 +185,7 @@ Este plugin não tem chaves `Config` do Schemastery: o `cordis.patch.yml` apenas
 <details>
 <summary>Não instala — e agora?</summary>
 
-Confirme que o DSH é `>=0.2.1-rc.3 <0.4.0` e o Node `>=24.9 <25` (ver «Compatibilidade») e tente de novo `dsh plugin --profile <profile> add dsh-hs-candidate`; se ainda falhar, abra uma issue com a versão do pacote, uma entrada sintética mínima e o erro completo.
+Confirme que o DSH é `>=0.2.1-rc.3 <0.4.0 || >=0.2.3-0 <0.3.0-0` e o Node `>=24.9.0 <25` (ver «Compatibilidade») e tente de novo `dsh plugin --profile <profile> add dsh-hs-candidate`; se ainda falhar, abra uma issue com a versão do pacote, uma entrada sintética mínima e o erro completo.
 
 </details>
 
@@ -236,7 +237,7 @@ Não. Ferramentas, amostras e aceitação rodam localmente; o código-fonte não
 
 - **Apenas validação pública/sintética.** Todas as linhas de aceitação vêm de fixture público ou sintético (`counted=false` nas linhas SKU, `counted=true` na repetição PS1-QS01); sem dados ou evidência de clientes.
 - **alpha / parcial / não contabilizado / não GA.** Sem promessa de produção; não é conclusão de classificação nem de importação.
-- **Os candidatos vêm de uma tabela pública pequena.** Tem só 5 entradas reais (plásticos, ferro/aço, motores, calças de algodão, computadores portáteis) e, quando menos de 3 coincidem, a lista é completada em ordem fixa; a confiança é só uma pista de ordenação (0.9 / 0.75 / 0.6), não uma probabilidade.
+- **Os candidatos vêm de uma tabela pública pequena.** Tem só 5 entradas reais (plásticos, ferro/aço, motores, calças de algodão, computadores portáteis) e, quando menos de 3 coincidem, a lista é completada em ordem fixa; a confiança é só uma pista de ordenação (0.9 / 0.75 / 0.6 em correspondências; ≤0.25 no preenchimento), não uma probabilidade.
 - **A versão tarifária é fixa em 2026.1.** As ferramentas não baixam nem atualizam tabelas tarifárias a quente; atualize o plugin quando a versão mudar.
 - **Estrutura válida não é classificação correta.** `hs_code_check` só valida 2/4/6/8/10 dígitos e os capítulos 01–97, rejeitando os reservados 00/98/99; ele diz se o código tem forma correta, não se pertence ali.
 - **Restrições de formato de entrada.** CSV em UTF-8 com cabeçalho exato; mantenha o lote ≤ 1 MB.
@@ -246,7 +247,7 @@ Não. Ferramentas, amostras e aceitação rodam localmente; o código-fonte não
 
 | Dimensão | Estado |
 |---|---|
-| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0` (`engines.dsh` no `package.json`) |
+| Harness | DeepSeek Harness `>=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`engines.dsh` no `package.json`) |
 | Node | `>=24.9.0 <25` (`.nvmrc`: 24) |
 | Plataforma | Onde o DSH rodar; apenas arquivos locais |
 | Dados | Sem rede, sem chamada a modelo, sem upload |
@@ -274,7 +275,7 @@ Cada verificador é um pacote separado, com seu próprio pacote de regras e vers
 ## Desenvolvimento
 
 ```sh
-pnpm install --frozen-lockfile                              # node >=24.9 <25
+pnpm install --frozen-lockfile                              # node >=24.9.0 <25
 pnpm build && pnpm lint && pnpm typecheck && pnpm test      # build tsc + lint + 14 casos node --test
 pnpm gate:sku13                                             # portão de aceitação SKU-13 (ACCEPTANCE.csv)
 node scripts/acceptance.mjs                                 # repetir a aceitação pública/sintética
