@@ -10,7 +10,7 @@
 
 A local-only HS classification helper for DeepSeek Harness: public-table candidates with a GIR basis, code-structure checks, and three RVC formulas; no network, no model call, and no customs ruling.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
