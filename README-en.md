@@ -20,6 +20,13 @@ Offline HS classification candidate and customs element checker for DeepSeek Har
 dsh plugin --profile <profile> add dsh-hs-candidate
 ```
 
+### Try this first after install
+
+> 我有 20 条产品描述，帮我给出每条的前 3 个 HS 候选编码，再检查 12 项归类要素齐不齐。
+
+*(Bundled sample: `samples/quickstart/input/descriptions.csv`)*
+
+
 2. Run the bundled synthetic quickstart check (expects `quickstart ok`):
 
 ```bash
@@ -27,6 +34,8 @@ node samples/quickstart/run.mjs --check
 ```
 
 3. Call `hs_classify` for Top-3 candidates and persisted records, then use `hs_elements`, `hs_code_check`, `hs_rvc_check`, or `hs_rvc_report` as needed.
+
+**First-run chat prompt:** *"Run `hs_classify` on a 304 stainless-steel insulated water bottle to get Top-3 HS candidates with GIR basis, then list missing declaration elements via `hs_elements`."*
 
 ![dsh-hs-candidate quickstart output](docs/assets/quickstart.png)
 

@@ -20,6 +20,13 @@
 dsh plugin --profile <profile> add dsh-hs-candidate
 ```
 
+### 装完后第一句试试
+
+> 我有 20 条产品描述，帮我给出每条的前 3 个 HS 候选编码，再检查 12 项归类要素齐不齐。
+
+*(自带样例路径：`samples/quickstart/input/descriptions.csv`，零准备直接可测)*
+
+
 2. 运行随包合成样例自检（预期末尾输出 `quickstart ok`）：
 
 ```bash
@@ -27,6 +34,8 @@ node samples/quickstart/run.mjs --check
 ```
 
 3. 在会话中调用 `hs_classify` 获取 Top-3 候选并落盘归类记录，再按需调用 `hs_elements`、`hs_code_check`、`hs_rvc_check` 或 `hs_rvc_report`。
+
+**首跑对话示例**：*「用 `hs_classify` 对“不锈钢保温杯（304 材质、日用饮水）”给出 Top-3 候选 HS 编码与 GIR 依据，并用 `hs_elements` 列出还缺哪些归类要素。」*
 
 ![dsh-hs-candidate 快速上手输出](docs/assets/quickstart.png)
 
