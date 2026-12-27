@@ -39,6 +39,11 @@ node samples/quickstart/run.mjs --check
 
 ![dsh-hs-candidate 快速上手输出](docs/assets/quickstart.png)
 
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+
 ## 核心能力
 
 - **Top-3 候选与 GIR 依据**：`hs_classify` 结合产品描述与已填要素查询内置公开关键词表，返回 3 个候选编码、排序置信度与 `gir_basis`（命中按 GIR 1，不足 3 个时的兜底候选明确标注 fallback 并提示按 GIR 3/6 复核）。
@@ -82,7 +87,7 @@ node samples/quickstart/run.mjs --check
 ## 兼容性
 
 <!-- automd:compat -->
-Node >=24.9.0 <25 | DSH >=0.4.0-alpha.1 <0.5.0-0 | License: Apache-2.0
+Node >=24.9.0 <25 | DSH >=0.4.0-rc.1 <0.5.0-0 | License: Apache-2.0
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
