@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[English](README-en.md)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 面向 DeepSeek Harness（DSH）的纯本地 HS 归类候选与要素核查插件，按公开关键词表生成 Top-3 HS 候选编码与 GIR 依据，检查 12 项归类要素完整性、税则版本（`2026.1`）、编码结构与三口径区域价值成分（RVC）。
 
